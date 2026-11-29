@@ -2,7 +2,9 @@
 
 ## Current 26.3 evidence
 
-Reconciled November 19, 2026. Evidence classes must not be conflated:
+Reconciled November 29, 2026. Candidate `26.3.0.1.7` now selects Simple Shared Villager Discounts, exact Modrinth `PP9Ug9tp/k00rXh7t`; see its [native replacement assessment](#simple-shared-villager-discounts-263). Source validation and no-JAR export passed. This successor still requires its own hosted `validate` and `native-acceptance` jobs and human re-review before merge.
+
+The successful [PR57 workflow run 46309316004](https://github.com/vice-magus-faolan/cobbled-horizon/actions/runs/46309316004) checked predecessor `c0dec5ccde493ae82dfa865a36b3e9152926231a`, which selected a different CurseForge mod. That result and its gameplay observations are historical, not Simple passes. The earlier published-release evidence below retains its November 19 reconciliation scope:
 
 - **Hosted and published:** [v26.3.0.1.4](https://github.com/vice-magus-faolan/cobbled-horizon/releases/tag/v26.3.0.1.4)
   (release `449277512`) was published November 17, 2026 at `22:29:33Z`, non-draft,
@@ -40,6 +42,25 @@ Explorify Black Spiral, DnT, graves, waystones and villager/crop behavior.
 These are outstanding checks on an already-deployed pack, not prerequisites to
 that past deployment. Existing releases/assets are unchanged. Historical sections
 below retain their dated scope and are not retroactively certified by this evidence.
+
+## Simple Shared Villager Discounts 26.3
+
+November 29, 2026: a fresh generated world exercised the exact `PP9Ug9tp/k00rXh7t` JAR alongside the actual 26.3 pack, Fabric Loader 0.20.1 and Java 25. The validated no-JAR archive had SHA-256 `9592435b7109f1aae9e05c5b19719bb6044ffe05a9385b6e05fd98077b13b919`. All 35 runtime JARs were reused from retained artifacts and revalidated against that archive; no old world or generated mod configuration was copied. The first control boot performed normal dependency bootstrap; candidate, restart and removal phases were network-denied. Each phase reached readiness, saved all dimensions and exited cleanly.
+
+The private non-shipping helper used native ServerPlayers, zombie conversion/cure callbacks, merchant payments and trade notifications, hurt events, visibility sensors and the actual golem target goal. Cure conversion and sensor/AI steps were accelerated through native methods. These are engine/UUID fixtures, not authenticated clients or a production economy/performance trial. The golem witness received a controlled native cure-reputation event; its visible murders and target-goal checks were native.
+
+| Observation | Actual replacement/control result |
+|---|---|
+| Old cure and offline curer | Before installation the curer had 125 and newcomer 0. With Simple the newcomer gained permanent reputation 100 and paid 12 instead of 32 at multiplier 0.2, demand 0 |
+| Fresh native cure | A new cure also gave the newcomer 100 and price 12; temporary cure reputation was not pooled |
+| Ordinary trading only | 13 native paid transactions produced reputation 25 for the trader, but 0 for another player in both control and Simple. Restocking reset uses and changed demand |
+| Individual hurt | With Simple the responsible player had 75 and price 17, while the innocent newcomer retained 100 and price 12. Control hurt produced -25 and price 37 |
+| Bounded cures | Eight distinct native curers still gave a newcomer only 100; repeating a cure did not stack that benefit. A high-multiplier offer remained at the positive floor of 1 |
+| Golem retaliation | Control targeted at -125 after one witnessed murder and -250 after two. Simple gave -25/no reputation target after one, then -150/target after two. Shared curing therefore still weakens reputation-based retaliation |
+| Chunk reload and restart | The saved entity actually became unavailable after releasing its chunk ticket; its copied-credit offer returned on reload and on a fresh server process |
+| Removal and saved credit | After removing Simple, the already-credited newcomer still had 100 and price 12; the original curer retained 125. A never-credited newcomer had 0 and price 32. Decoded vanilla gossip added that first newcomer major-positive value 20 during sharing and preserved the complete UUID/type/value set across restart and removal |
+
+Removal stops new copying; it does not undo credits already written into vanilla saves. This accepted tradeoff needs no custom registry or mandatory migration. See the [installation, removal and provenance guide](shared-villager-discounts.md). No live world, backup, deployment or 26.2 runtime was accessed. Legitimate Java and actual Geyser/Floodgate clients remain **UNTESTED**; no credential, authentication or network policy was weakened to manufacture those results.
 
 ## Historical loot recovery
 
@@ -316,22 +337,3 @@ make release
 ```
 
 No Minecraft server was started and no world or DatHost state was changed. Clean boot, unmodded Java login, direct Bedrock trim rendering and crop interaction, exposed-versus-covered rain growth, observed trim frequencies, and storm-time farm tick cost remain acceptance gates on the designated Minecraft test host.
-
-## Shared Villager Discounts 26.3
-
-November 29, 2026: isolated generated-world native testing used the exact CurseForge `1749406/9218633` JAR (SHA-256 `6e08f01c24eed269f05ad61101e339ad0b369127b202f064b738b8309e0e4a8e`), Minecraft 26.3, Fabric 0.20.1 and Java 25 alongside the full pack, including Villager Names, Villagers Tasks, Naturally Trimmed, Lithium and ServerCore. No live world or backup was used. The tested development mrpack had SHA-256 `a385247875926f9e8d5a5e4c6891869133954f69e6f6994646e943fbc7eaafdd`; the final candidate export `26.3.0.1.7` has the same runtime pins and passes the 35-download no-JAR contract. Its own hosted exact-head checks remain required.
-
-A private, non-shipping Fabric helper used automated ServerPlayers, native zombie conversion/cure callbacks, merchant payment/notification and session methods, damage, visibility sensors and the actual golem target goal. Conversion waits, sensor/AI steps and gossip decay were accelerated through native methods. These are real-engine fixtures, not actual authenticated clients or a production economy/performance trial. The golem witness cure input was a controlled native reputation event; the murders and visibility/target discrimination were native.
-
-| Observation | Native result |
-|---|---|
-| Cure created before installation; newcomer with curer absent | Vanilla newcomer reputation 0 and ordinary offer 32; candidate reputation 125 and offer 7 for the same base 32, multiplier 0.2, demand 0 |
-| Newly converted cure; individual player hurt | Candidate newcomer 125/price 7; responsible player 100/price 12 after one accepted native hurt. The innocent player retained 125. The no-candidate hurt produced -25 and a higher price |
-| Trading, demand and restocking | 13 paid native transactions saturated the shared trading pool at 25. Native restocking reset uses and changed demand |
-| Different curers, repetition and price safety | Eight actual conversion/cure fixtures yielded shared 300; ordinary trade notifications with distinct native sessions reached 325. Repeated same-curer conversion did not add another benefit. A high-multiplier offer retained a positive price floor |
-| Hero and decay | Hero further reduced the separately calculated offer. Native gossip decay removed temporary cure benefits while permanent reputation 100 survived |
-| Isolated witnessed murders | No-candidate golem goal targeted at -125 after one kill and -250 after two. With one shared cure, one kill produced 0 and no reputation target; two produced -125 and targeted. This confirms the retaliation limitation, not immunity to direct golem anger |
-| Chunk unload/reload and restart | The saved old-cured entity genuinely disappeared after releasing its chunk ticket; after reload and fresh-process restart, the newcomer still received the shared offer |
-| Candidate removal | The same saved villager loaded without migration: newcomer reputation/price returned to 0/32, while the curer retained vanilla 125. Decoded gossip retained the same UUID, major-positive 20 and minor-positive 25. Entry order changed and native nausea expired; these legitimate differences were not treated as corruption. No discount-specific entity fields were observed |
-
-No destructive persistence or material pack conflict was observed in this finite assessment. The [behavior and removal guide](shared-villager-discounts.md) documents the confirmed limitations. Real unmodified Java and real Geyser/Floodgate connection/trading remain **UNTESTED**, because legitimate clients and an approved isolated connection route were unavailable. This evidence does not authorize live activation, certify all adjacent mod behavior, or establish 26.2 compatibility.

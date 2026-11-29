@@ -13,7 +13,6 @@ import tomllib
 import zipfile
 
 from permission_seed import is_pack_override
-from pin_identity import pin_identity
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HEX_LENGTHS = {"sha1": 40, "sha512": 128}
@@ -33,7 +32,7 @@ def load_toml(path: pathlib.Path) -> dict:
 def mod_payload(source_root: pathlib.Path, relative: str, errors: list[str]) -> tuple[str, str]:
     mod = load_toml(source_root / relative)
     if mod.get("side") != "server":
-        errors.append(f"validator requires server-only pins: {relative}")
+        errors.append(f"validator requires server-only Modrinth pins: {relative}")
     if mod["download"]["hash-format"] != "sha512":
         errors.append(f"validator requires SHA-512 pins: {relative}")
     filename = mod["filename"]
@@ -143,7 +142,7 @@ def validate_contract(index: dict, archive_files: dict[str, bytes], source_root:
     found_projects = set()
     for path in sorted((source_root / "mods").glob("*.pw.toml")):
         metadata = tomllib.loads(path.read_text(encoding="utf-8"))
-        project_id, _ = pin_identity(metadata)
+        project_id = metadata["update"]["modrinth"]["mod-id"]
         target = "mods/" + metadata["filename"]
         if project_id in found_projects or target in expected_mods:
             errors.append(f"duplicate source mod: {path.name}")

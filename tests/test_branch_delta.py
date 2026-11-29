@@ -30,7 +30,7 @@ class BranchDeltaTests(unittest.TestCase):
         self.repo.mkdir()
         self.source = root / "source" / "scripts"
         self.source.mkdir(parents=True)
-        for name in ("branch_delta.py", "release_metadata.py", "pin_identity.py"):
+        for name in ("branch_delta.py", "release_metadata.py"):
             (self.source / name).write_bytes((ROOT / "scripts" / name).read_bytes())
         self.git("init", "--quiet", "--initial-branch=fixture")
         (self.repo / "mods").mkdir()

@@ -247,8 +247,8 @@ hash = "39edae3906c30e570070599dd3830ff06ac466bb428877c5cfe968e8ffa000b0"
 metafile = true
 
 [[files]]
-file = "mods/shared-villager-discounts.pw.toml"
-hash = "0f9188e946cb26e63f1f4548be13512e8373a2ef8e30785e6510646b5e7b5751"
+file = "mods/simple-shared-villager-discounts.pw.toml"
+hash = "3c85a73dba9b49b85df020b55aefa6455361dbd9ae69b1b5826c6465a43284a0"
 metafile = true
 
 [[files]]

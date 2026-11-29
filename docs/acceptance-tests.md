@@ -73,6 +73,13 @@ all-dimension saves with zero exits. Bounded logs and `summary.json` are Actions
 - [ ] Bamboo receives no extra rain growth, and the tuned crop, sapling, sugar cane, berry, melon, and pumpkin rates feel useful without trivializing farming.
 - [ ] Java and Bedrock players interact normally with every affected crop, and a large loaded farm shows acceptable storm-time tick cost in spark.
 
+## Simple shared villager discounts
+
+The [dated 26.3 native assessment](verification.md#simple-shared-villager-discounts-263) covers cure sharing, non-shared ordinary trading, individual negatives, bounded cures, golem contrast, chunk reload, restart and actual copied-credit persistence after removal. It is not a real-client pass. Retain the [saved-credit and golem limitations](shared-villager-discounts.md#behavior-and-limits) in the operator decision; no 26.2 work is planned.
+
+- [ ] A legitimate unmodified Java client opens and completes a cure-discount trade without a client mod; ordinary-trading-only reputation remains individual.
+- [ ] An actual Bedrock client connects through the approved Geyser/Floodgate route, reconnects with its mapped identity and completes the same cure-discount trade.
+
 ## Personal loot
 
 These checks are outstanding, not implied by a clean hosted boot. Use the exact pinned [SlashLoot policy](slashloot.md) on a separately authorized disposable world. Do not use a live world or its backups for this feature trial. The [source-traced mixed-double limitation](slashloot.md#mixed-double-chests-unresolved-preservation-gate) is unresolved: the preservation rows below are required observations, not evidence of a pass or claims of current behavior. Live activation remains blocked until the preservation trial passes; record failure for an operator decision.
@@ -139,10 +146,3 @@ Do not run final Chunky pre-generation until this section passes and the seed is
 - [ ] The selected host's independent daily backup layer is enabled; schedule, responsible operator, retention, quota accounting, world/config/key scope and off-host access are confirmed, and restoration is tested. Advertised provider backups do not substitute for either JEB restore drill. Resolve the [outstanding provider questions](providers/dathost.md) against the actual DatHost account.
 
 Ledger is not a launch test because it is not active. If it is later promoted, add tests for database loss/latency, bounded queue shutdown, purge, inspect, rollback, permissions, and database-aware restoration before deployment.
-
-## Shared villager discounts
-
-The [dated native assessment](verification.md#shared-villager-discounts-263) records executed cure, offer, trading, negative-reputation, golem and lifecycle observations. It is not a real-client pass. Retain the [documented golem-retaliation limitation](shared-villager-discounts.md#behavior-and-limits) in any adoption decision.
-
-- [ ] A legitimate unmodified Java client opens and completes a shared-discount trade.
-- [ ] An actual Bedrock client connects through the approved Geyser/Floodgate path, reconnects with its mapped identity and completes the same shared-discount trade.

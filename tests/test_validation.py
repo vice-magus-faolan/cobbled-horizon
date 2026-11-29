@@ -126,6 +126,19 @@ class PackSourceTests(unittest.TestCase):
         index = tomllib.loads((ROOT / "index.toml").read_text())
         self.assertNotIn("config/slashloot.json", {item["file"] for item in index["files"]})
 
+    def test_simple_curing_selection_and_existing_api_dependency(self) -> None:
+        metadata = tomllib.loads((ROOT / "mods/simple-shared-villager-discounts.pw.toml").read_text())
+        self.assertEqual("server", metadata["side"])
+        self.assertIs(True, metadata["pin"])
+        self.assertEqual({"mod-id": "PP9Ug9tp", "version": "k00rXh7t"}, metadata["update"]["modrinth"])
+        self.assertEqual("110429a2de121167ede622d23648dcb192d863762954fd55e3249f536a51ff5dcce40467414cd0093b9557a5326236b1248aab66d51c1465e6f501c654efdabf", metadata["download"]["hash"])
+        self.assertFalse((ROOT / "mods/shared-villager-discounts.pw.toml").exists())
+        collection = tomllib.loads((ROOT / "collection.toml").read_text())
+        self.assertIn("P7dR8mSH", {item["project-id"] for item in collection["selected"]})
+        api = next(item for item in collection["selected"] if item["project-id"] == "P7dR8mSH")
+        self.assertIn("Simple Shared Villager Discounts", api["also-required-by"])
+        self.assertNotIn("curseforge:1749406", {item["project-id"] for item in collection["selected"]})
+
     def test_moog_structure_policy_is_pinned(self) -> None:
         config = json.loads((ROOT / "config/moogs_structures.json").read_text())
         self.assertEqual(1.0, config["spacing"]["universal_multiplier"])

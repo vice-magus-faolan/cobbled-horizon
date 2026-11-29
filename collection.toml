@@ -3,9 +3,9 @@ minecraft = "26.3"
 loader = "fabric"
 
 [[selected]]
-project-id = "curseforge:1749406"
-slug = "shared-villager-discounts"
-name = "Shared Villager Discounts"
+project-id = "PP9Ug9tp"
+slug = "simple-shared-villager-discounts"
+name = "Simple Shared Villager Discounts"
 category = "quality-of-life"
 role = "feature"
 
@@ -20,7 +20,7 @@ slug = "fabric-api"
 name = "Fabric API"
 category = "platform"
 role = "selected-library"
-also-required-by = ["Chunky", "Collective", "Creeper No Break", "Cristel Lib", "Crops Love Rain", "Dungeons and Taverns Stronghold Overhaul", "Epic Structures: Villages Standalone Edition", "Explorify", "Floodgate", "Forge Config API Port", "Geyser", "Just Enough Backups (JEB)", "LuckPerms", "Mc2Discord", "Moog's Structure Lib (moogs_structures)", "MOS - Moog's Ocean Structures", "MSS - Moog's Soaring Structures", "Naturally Trimmed", "Polymer", "ServerCore", "SlashLoot", "spark", "squaremap", "Server-Side Waystones", "Towns and Towers", "Universal Graves", "Villager Names", "Villagers Tasks"]
+also-required-by = ["Chunky", "Collective", "Creeper No Break", "Cristel Lib", "Crops Love Rain", "Dungeons and Taverns Stronghold Overhaul", "Epic Structures: Villages Standalone Edition", "Explorify", "Floodgate", "Forge Config API Port", "Geyser", "Just Enough Backups (JEB)", "LuckPerms", "Mc2Discord", "Moog's Structure Lib (moogs_structures)", "MOS - Moog's Ocean Structures", "MSS - Moog's Soaring Structures", "Naturally Trimmed", "Polymer", "ServerCore", "Simple Shared Villager Discounts", "SlashLoot", "spark", "squaremap", "Server-Side Waystones", "Towns and Towers", "Universal Graves", "Villager Names", "Villagers Tasks"]
 
 [[selected]]
 project-id = "Vebnzrzj"

@@ -23,12 +23,12 @@ The existing `Build and release pack` workflow, job `validate`, runs for pull re
 Every `mods/*.pw.toml` entry must contain:
 
 - `side = "server"` and `pin = true`
-- an exact native project and version identity: `update.modrinth.mod-id` / `version`, or positive integer `update.curseforge.project-id` / `file-id`
+- an exact Modrinth project and version identity: `update.modrinth.mod-id` / `version`
 - an HTTPS original-host download URL and a SHA-512 hash
 
-Modrinth collection/permission keys remain unchanged. A CurseForge-only pin uses `curseforge:PROJECT` as its project key and the literal decimal file ID as its version key. Supplemental CurseForge updater metadata on an existing Modrinth download does not change its canonical identity. A pin with competing source identities is rejected.
+Modrinth collection and permission keys remain authoritative. Existing supplemental CurseForge updater records and export-ledger evidence are preserved; they are not native CurseForge-source support or platform-listing clearance.
 
-`distribution/permissions.toml` binds the complete metafile digest and exact project/version/SHA-512 identity. Source and archive validation retain their exact URL, hash, side and notice checks. No-JAR exports retain original-host references, including the selected CurseForge file; they do not grant binary redistribution or platform-listing permission. Unresolved rights stay unresolved.
+`distribution/permissions.toml` binds the complete metafile digest and exact project/version/SHA-512 identity. Source and archive validation retain their exact URL, hash, side and notice checks. No-JAR exports retain original-host Modrinth references; they do not grant binary redistribution or platform-listing permission. Unresolved rights stay unresolved.
 
 The Minecraft and Fabric Loader versions are pinned in `pack.toml`. Do not broaden acceptable game versions to force a 26.2 JAR onto 26.3.
 
@@ -50,7 +50,7 @@ Staged pins retain historical bytes, including 26.2 builds; they are excluded fr
 
 ## Current 26.3 deployment and outstanding evidence
 
-Pack `26.3.0.1.7` selects exact server-only Shared Villager Discounts, CurseForge project `1749406`, file `9218633`. Existing Modrinth identities, runtime pins and 26.2 are unchanged. See [behavior, limitations and reversible installation](shared-villager-discounts.md). This is a source candidate, not live deployment or client certification.
+Pack `26.3.0.1.7` selects server-only [Simple Shared Villager Discounts](shared-villager-discounts.md), exact Modrinth `PP9Ug9tp/k00rXh7t`. It shares curing, not ordinary trading, and copied vanilla credits can survive removal. This unmerged revision replaces the former selection without consuming another version. Unrelated pins/configuration and the retained 26.2 line are unchanged; no backport is planned. Its own hosted exact-head validation and native acceptance are pending, not inherited from the predecessor.
 
 Pack `26.3.0.1.6` adds exact server-only SlashLoot 0.6.0 using upstream defaults, without a pack config override: once-per-player pending-table loot, pots and orphan-record cleanup enabled, unknown containers disabled. Existing mod/runtime pins, worldgen, permissions, storage controls and 26.2 are unchanged. The [supported historical recovery utility and generated-world proof](verification.md#historical-loot-recovery) are delivered. Actual Broadwater coverage and cutover remain unperformed, and real Java/Bedrock certification is not delivered. The remaining [storage, real-client, restart and basic rollback checks](slashloot.md#evidence-and-remaining-gates) still apply; the limited generated-world proof does not certify them.
 

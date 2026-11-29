@@ -1,27 +1,33 @@
-# Shared Villager Discounts
+# Simple Shared Villager Discounts
 
-Pack `26.3.0.1.7` selects [Shared Villager Discounts](https://www.curseforge.com/minecraft/mc-mods/shared-villager-discounts), exact CurseForge project `1749406`, file `9218633`, server-only. The original JAR is `shared-villager-discounts-1.0.0+26.1-26.3.jar`; its SHA-256 is `6e08f01c24eed269f05ad61101e339ad0b369127b202f064b738b8309e0e4a8e`. The pack pins its full SHA-512 and original-host URL. This source candidate does not activate a live server.
+Pack `26.3.0.1.7` selects [Simple Shared Villager Discounts](https://modrinth.com/mod/simple-shared-villager-discounts), exact Modrinth project `PP9Ug9tp`, version `k00rXh7t` (release `1.0`), **server-only on Minecraft 26.3**. It replaces the former CurseForge candidate, not another addition beside it. No 26.2 backport is planned.
+
+The original `simple-shared-villager-discounts-1.0+26.x.jar` is 12,113 bytes. Its pinned SHA-512 is:
+
+```text
+110429a2de121167ede622d23648dcb192d863762954fd55e3249f536a51ff5dcce40467414cd0093b9557a5326236b1248aab66d51c1465e6f501c654efdabf
+```
+
+The existing Fabric API `0.165.0+26.3`, Fabric Loader `0.20.1` and Java 25 satisfy its declared dependencies. No client mod or pack configuration is added.
 
 ## Behavior and limits
 
-Positive reputation at each villager is communal: cures and ordinary trading benefit other players, including newcomers when the original curer is offline. Existing vanilla cure gossip is sufficient; players do not need to cure an old villager again. Negative reputation remains attached to the responsible player, but shared positives can outweigh its price effect. Shared ordinary trading is intentional.
+**Curing is shared; ordinary trading is not.** When any player has permanent cure gossip at a villager, a reputation query for another player can copy the vanilla major-positive value 20 (weighted reputation 100) to that player. An old cure works with the original curer offline. Temporary cure gossip and ordinary-trading reputation are not pooled. Different curers do not multiply the copied newcomer benefit; repeated cures do not restore old unlimited stacking.
 
-The inspected rule caps weighted shared permanent cure reputation at 100, equivalent to one modern cure. Different curers enlarge the temporary positive pool, capped at 200; shared trading caps at 25. The total ceiling is 325. Repeating the same cure does not restore pre-1.20.2 stacking. Native price clamping still prevents free or negative-price offers. Demand, restocking, Hero of the Village and temporary-gossip decay remain vanilla mechanisms.
-
-**Iron-golem retaliation is weaker.** The reputation goal uses the same shared total as trading. A shared cure can mask one witnessed murder; two witnessed murders exceed that benefit in the controlled one-cure case. Minor-negative-only reputation can never reach the -100 goal threshold when shared positives are at least 125, because minor negatives cap at 200. Direct anger from attacking a golem is a separate mechanism; do not treat communal discounts as ordinary anti-grief protection.
+Negative reputation remains individual, but the copied positive credit can offset it. The injection is at the general reputation query, not only the trading screen: reputation-based iron-golem retaliation can also be weakened. Do not treat shared curing as anti-grief protection. See the [dated native results and limits](verification.md#simple-shared-villager-discounts-263).
 
 ## Installation and removal
 
-Under separate deployment authority, stop the server, preserve a matching pack/config/world rollback backup and follow the [stopped-server reconciliation procedure](deployment.md#upload). Install only the exact selected server JAR, then restart. This mod has no settings or client installation step.
+Under separate deployment authority, stop the server, preserve a matching pack/config/world rollback backup and follow the [stopped-server reconciliation procedure](deployment.md#upload). Replace the retired candidate JAR with only the exact selected Simple JAR and restart. Overlaying the new file does not remove the old mod. No settings or client installation step is required.
 
-For removal, stop the server, remove only this JAR and restart. Vanilla per-player reputation and pricing resume from existing gossip; no world migration or custom discount registry is expected. Do not delete villager gossip or unrelated mod data.
+**Removing the JAR does not revoke credits already copied into vanilla gossip.** Stop the server, remove only the Simple JAR and restart. Previously credited players can retain their discounts; uncredited newcomers no longer acquire them. No custom registry or mandatory world migration is introduced. Do not erase villager gossip. Restoring a matching preinstallation world snapshot is a separate rollback choice that also rolls back subsequent world changes.
 
-## Evidence boundary
+## Provenance and distribution
 
-The isolated generated-world assessment uses the actual 26.3 pack, Fabric 0.20.1, Java 25 and a no-candidate control. Automated native ServerPlayer fixtures are not legitimate Java or Bedrock clients. Native method calls and accelerated sensor/AI steps distinguish engine behavior from ordinary elapsed gameplay; they do not measure production economy or tick cost.
+The [release uploader is MordorsElite](https://api.modrinth.com/v2/user/WSNAxirY), matching the account that owns the [linked public source](https://github.com/MordorsElite/simple-shared-villager-discounts). The published JAR still names template author `Me!`, describes an example mod and links Fabric example-mod contacts. Those placeholders are not verified creator credits. The [inspected source revision](https://github.com/MordorsElite/simple-shared-villager-discounts/tree/fb7df6ff4129385c068f132706d1b91f419a7c42) is published source, **not a proven matching build** of release 1.0; its description already differs from the JAR.
 
-Actual unmodified Java connection/trading and real Geyser/Floodgate connection/trading are **UNTESTED**: no legitimate clients and approved isolated connection route were available. No authentication or network policy was weakened. Final live adoption remains a separate operator decision; see [verification](verification.md).
+The exact JAR embeds the complete CC0-1.0 text, retained in recipient notices. CC0 imposes no corresponding-source delivery duty; its disclaimers and exclusions still apply. No CurseForge platform-listing clearance or clearance of other pack components is inferred. Public exports remain no-JAR original-host references with approved configs and finite notices.
 
-## Distribution
+A November 29 alternative assessment reported a bounded screen of the two class files: no direct network, process-execution, reflection/class-loading or filesystem-sensitive symbols from its inspected list were found. That is attributed static evidence, not a security certificate, transitive-behavior audit or source-binary equivalence proof.
 
-The JAR declares MIT, but complete bundled terms/copyright and website terms were not established. Binary-channel permissions remain unknown. The public no-JAR mrpack references the exact original host; it does not rehost this JAR or establish CurseForge/Modrinth listing clearance. The separate 26.2 assessment/backport remains pending and does not inherit 26.3 evidence.
+Legitimate unmodified Java and actual Geyser/Floodgate connections and completed trades remain **UNTESTED**. Native ServerPlayer/UUID fixtures are not real clients or production economy/performance certification. Live activation remains a separate operator decision.

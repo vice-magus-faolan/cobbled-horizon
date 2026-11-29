@@ -28,8 +28,8 @@ python3 scripts/branch_delta.py 26.2 26.3
 
 The read-only command freezes both refs to commits and emits complete, deterministic JSON
 `REMOVED`, `ADDED`, `UPDATED` and `UNCHANGED` groups with counts, exact input commits,
-Minecraft/loader versions and before/after pin records. Projects match by native project
-ID (Modrinth IDs or curseforge:PROJECT), including resolved libraries. An update means an exact pin-record change, not merely
+Minecraft/loader versions and before/after pin records. Projects match by Modrinth project
+ID, including resolved libraries. An update means an exact pin-record change, not merely
 a different display name or metadata pathname; a changed version ID or hash still counts
 when the JAR filename stays the same. Display labels and metadata paths remain visible.
 Staged/future candidates and configuration changes are excluded. This is a lock comparison,
@@ -72,7 +72,7 @@ partial JSON. Use `--repository PATH` to read another local repository.
 - [Crops Love Rain](https://modrinth.com/mod/crops-love-rain)
 - [Villager Names](https://modrinth.com/mod/villager-names-serilum)
 - [Villagers Tasks](https://modrinth.com/mod/villagers-tasks)
-- [Shared Villager Discounts](docs/shared-villager-discounts.md) — communal positive reputation; individual negatives and golem-retaliation limits
+- [Simple Shared Villager Discounts](docs/shared-villager-discounts.md) — shared curing only; ordinary trading remains individual
 - Collective *(dependency of Villager Names)*
 - [Towns and Towers](https://modrinth.com/mod/towns-and-towers)
 - [Epic Structures: Villages Standalone Edition](https://modrinth.com/mod/epic-structures-villages-standalone-edition)

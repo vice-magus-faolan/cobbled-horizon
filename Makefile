@@ -28,7 +28,7 @@ refresh:
 # Original-host references, approved config and finite notices contain no mod binaries.
 export: refresh validate
 	mkdir -p dist
-	$(PACKWIZ) modrinth export --restrictDomains=false -o $(MRPACK)
+	$(PACKWIZ) modrinth export -o $(MRPACK)
 	python3 scripts/distribution.py metadata-notices --archive $(MRPACK)
 	python3 scripts/validate_mrpack.py $(MRPACK) --minecraft $(MINECRAFT_VERSION)
 	cd dist && sha256sum $(PACK_BASENAME).mrpack > $(PACK_BASENAME).mrpack.sha256
