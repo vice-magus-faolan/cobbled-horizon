@@ -1,0 +1,17 @@
+name = "Shared Villager Discounts"
+filename = "shared-villager-discounts-1.0.0+26.1-26.3.jar"
+side = "server"
+pin = true
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9218/633/shared-villager-discounts-1.0.0%2B26.1-26.3.jar"
+hash-format = "sha512"
+hash = "b72ea76e6d1e589e060b1777c7ac26cc979bb6b45d064e6f4fe71c06fa63c25742627499e356a4fef942eb307ee2a16ceb1f2c9bc50fc44e5370b7ab2a0c94b7"
+
+[update]
+[update.curseforge]
+project-id = 1749406
+file-id = 9218633
+
+# Activation is conditional on the isolated actual-pack gameplay assessment.
+# This exact artifact requires no client installation.

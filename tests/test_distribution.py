@@ -50,7 +50,7 @@ class DistributionTests(unittest.TestCase):
         self.metadata = self.root / "mods/test.pw.toml"
         self.metadata.write_text(
             'filename = "test.jar"\nside = "server"\n'
-            '[download]\nurl = "https://example.invalid/owned.jar"\nhash-format = "sha512"\n'
+            '[download]\nurl = "https://cdn.modrinth.com/data/owned/versions/exact/owned.jar"\nhash-format = "sha512"\n'
             f'hash = "{hashlib.sha512(self.mod).hexdigest()}"\n'
             '[update.modrinth]\nmod-id = "owned"\nversion = "exact"\n'
         )
@@ -115,7 +115,7 @@ class DistributionTests(unittest.TestCase):
             "formatVersion": 1, "game": "minecraft", "versionId": "26.2.0.1.0",
             "dependencies": {"minecraft": "26.2", "fabric-loader": "0.19.5"},
             "files": [{"path": "mods/test.jar", "hashes": {"sha1": hashlib.sha1(self.mod).hexdigest(), "sha512": self.record["sha512"]},
-                       "fileSize": len(self.mod), "downloads": ["https://example.invalid/owned.jar"],
+                       "fileSize": len(self.mod), "downloads": ["https://cdn.modrinth.com/data/owned/versions/exact/owned.jar"],
                        "env": {"server": "required", "client": "unsupported"}}],
         }
         self.index["files"].append({"path": "mods/override.jar", "hashes": {"sha1": hashlib.sha1(self.override_bytes).hexdigest(), "sha512": self.override_record["sha512"]},
@@ -312,8 +312,8 @@ class DistributionTests(unittest.TestCase):
         inventory = distribution.records(ROOT)
         identities = {(item["project"], item["version"], item["sha512"]) for item in inventory}
         self.assertEqual(len(inventory), len(identities))
-        self.assertEqual(63, len(inventory))
-        for line, count in (("26.2", 32), ("26.3", 34)):
+        self.assertEqual(64, len(inventory))
+        for line, count in (("26.2", 32), ("26.3", 35)):
             self.assertEqual(count, sum(line in item["lines"] for item in inventory))
         loot = next(item for item in inventory if item["project"] == "mRZVkEL7")
         self.assertEqual(["26.3"], loot["lines"])

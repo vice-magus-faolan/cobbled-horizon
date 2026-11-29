@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare complete active Modrinth pins at two local Git refs, without writing."""
+"""Compare complete active native pins at two local Git refs, without writing."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ import subprocess
 import tomllib
 
 from release_metadata import metadata
+from pin_identity import pin_identity, project_key
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 IDENTITY = re.compile(r"[A-Za-z0-9]{8}")
@@ -44,6 +45,8 @@ def read_toml(repository: pathlib.Path, commit: str, path: str) -> dict:
 
 
 def project_id(value: object) -> str:
+    if isinstance(value, str) and value.startswith("curseforge:"):
+        return project_key(value)
     if not isinstance(value, str) or IDENTITY.fullmatch(value) is None:
         raise ValueError("Modrinth project/version identity must be eight alphanumeric characters")
     return value
@@ -69,9 +72,10 @@ def active_projects(collection: dict, minecraft: str) -> set[str]:
 
 def pin_record(data: dict, path: str) -> tuple[str, dict]:
     """Exclude display labels, not artifact filenames, from exact pin equality."""
-    modrinth = data["update"]["modrinth"]
-    identity = project_id(modrinth["mod-id"])
-    project_id(modrinth["version"])
+    identity, version = pin_identity(data)
+    project_id(identity)
+    if not identity.startswith("curseforge:"):
+        project_id(version)
     download = data["download"]
     if data.get("pin") is not True or data.get("side") != "server":
         raise ValueError(f"{path}: expected a pinned server mod")

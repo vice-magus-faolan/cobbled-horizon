@@ -10,6 +10,8 @@ import tomllib
 import urllib.error
 import urllib.request
 
+from pin_identity import pin_identity
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 USER_AGENT = "cobbled-horizon-readiness/0.1 (+https://github.com/vice-magus-faolan/cobbled-horizon)"
 
@@ -19,7 +21,7 @@ def load_metadata(directory: pathlib.Path, scope: str) -> list[tuple[str, str, s
     for path in sorted(directory.glob("*.pw.toml")):
         with path.open("rb") as handle:
             data = tomllib.load(handle)
-        projects.append((scope, data["name"], data["update"]["modrinth"]["mod-id"]))
+        projects.append((scope, data["name"], pin_identity(data)[0]))
     return projects
 
 
@@ -30,7 +32,36 @@ def load_projects(include_staged: bool) -> list[tuple[str, str, str]]:
     return projects
 
 
+def fetch_curseforge_versions(native_id: str) -> list[dict]:
+    """Inspect upstream availability, not just the currently pinned file."""
+    result = []
+    index = 0
+    while index < 100:
+        request = urllib.request.Request(
+            f"https://www.curseforge.com/api/v1/mods/{native_id}/files?pageIndex={index}&pageSize=50&sort=dateCreated&sortDescending=true",
+            headers={"User-Agent": USER_AGENT},
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            page = json.load(response)
+        for item in page["data"]:
+            if item["projectId"] != int(native_id):
+                raise ValueError("official CurseForge response differs from requested project")
+            versions = item["gameVersions"]
+            result.append({"game_versions": versions,
+                           "loaders": ["fabric"] if "Fabric" in versions else [],
+                           "version_type": {1: "release", 2: "beta", 3: "alpha"}[item["releaseType"]],
+                           "version_number": item["displayName"]})
+        index += 1
+        if len(result) >= page["pagination"]["totalCount"]:
+            return result
+        if not page["data"]:
+            raise ValueError("incomplete CurseForge file collection")
+    raise ValueError("CurseForge file collection exceeds lookup bound")
+
+
 def fetch_versions(project_id: str) -> list[dict]:
+    if project_id.startswith("curseforge:"):
+        return fetch_curseforge_versions(project_id.removeprefix("curseforge:"))
     request = urllib.request.Request(
         f"https://api.modrinth.com/v2/project/{project_id}/version",
         headers={"User-Agent": USER_AGENT},
@@ -63,7 +94,7 @@ def main() -> int:
     for scope, name, project_id in load_projects(not args.baseline_only):
         try:
             versions = fetch_versions(project_id)
-        except (OSError, urllib.error.URLError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError, KeyError, TypeError) as exc:
             print(f"ERROR  [{scope}] {name}: lookup failed: {exc}")
             missing[scope].append(name)
             continue

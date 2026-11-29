@@ -2,9 +2,9 @@
 
 ## Release versions
 
-`pack.toml` is the source of truth for release versions and artifact names. Its `version` is `<Minecraft version>.<pack major>.<pack minor>.<pack patch>`, currently `26.3.0.1.6`. Git tags add a leading `v`, giving `v26.3.0.1.6`. The Minecraft prefix must match `versions.minecraft` exactly. The exported mrpack retains the complete pack version; a private server ZIP carries it in its filename. This numeric candidate identity does not establish runtime readiness or authorize a release.
+`pack.toml` is the source of truth for release versions and artifact names. Its `version` is `<Minecraft version>.<pack major>.<pack minor>.<pack patch>`, currently `26.3.0.1.7`. Git tags add a leading `v`, giving `v26.3.0.1.7`. The Minecraft prefix must match `versions.minecraft` exactly. The exported mrpack retains the complete pack version; a private server ZIP carries it in its filename. This numeric candidate identity does not establish runtime readiness or authorize a release.
 
-The next pack-only patch on Minecraft 26.3 would use `26.3.0.1.7`. If Minecraft gains another version component, keep the complete prefix, for example `26.3.1.0.1.0` for Minecraft 26.3.1 and pack revision 0.1.0. Release tags currently accept numeric versions only, without prerelease suffixes.
+The next pack-only patch on Minecraft 26.3 would use `26.3.0.1.8`. If Minecraft gains another version component, keep the complete prefix, for example `26.3.1.0.1.0` for Minecraft 26.3.1 and pack revision 0.1.0. Release tags currently accept numeric versions only, without prerelease suffixes.
 
 A valid matching tag always publishes exactly the validated no-JAR `.mrpack` and `.mrpack.sha256`. Release notes explain its original-host downloads, configs and notices. The selector owns one manifest for build/upload/draft comparison; the publisher independently reevaluates records and validates the exact nonempty set, checksum and archive through `make check-release`. Invalid records, stale identities, missing/corrupt texts or failed archive/checksum checks are fatal. Native success, draft-first exact-set checks and refusal to replace a published release remain required. Drafts with unexpected assets remain unpublished without automatic deletion. Existing published assets remain historical records. See the [release instructions](../README.md#github-releases) and [distribution obligations](../README.md#ownership-and-licensing). Publication to Modrinth or CurseForge is not configured.
 
@@ -22,18 +22,17 @@ The existing `Build and release pack` workflow, job `validate`, runs for pull re
 
 Every `mods/*.pw.toml` entry must contain:
 
-- `side = "server"`
-- `pin = true`
-- an exact Modrinth project ID
-- an exact Modrinth version ID
-- an HTTPS download URL
-- a SHA-512 hash
+- `side = "server"` and `pin = true`
+- an exact native project and version identity: `update.modrinth.mod-id` / `version`, or positive integer `update.curseforge.project-id` / `file-id`
+- an HTTPS original-host download URL and a SHA-512 hash
 
-`distribution/permissions.toml` additionally binds the complete metafile digest and exact project/version/SHA-512 identity. Direct `scripts/check_pack.py` validation rejects missing/stale records, text bytes or text provenance without requiring unresolved rights to be misrepresented as allowed. Native CurseForge updater blocks and their captured evidence remain unchanged for a possible future listing. They no longer select a public manifest partition; the original Modrinth download identity and recipient notices remain authoritative. These records do not grant platform admission.
+Modrinth collection/permission keys remain unchanged. A CurseForge-only pin uses `curseforge:PROJECT` as its project key and the literal decimal file ID as its version key. Supplemental CurseForge updater metadata on an existing Modrinth download does not change its canonical identity. A pin with competing source identities is rejected.
+
+`distribution/permissions.toml` binds the complete metafile digest and exact project/version/SHA-512 identity. Source and archive validation retain their exact URL, hash, side and notice checks. No-JAR exports retain original-host references, including the selected CurseForge file; they do not grant binary redistribution or platform-listing permission. Unresolved rights stay unresolved.
 
 The Minecraft and Fabric Loader versions are pinned in `pack.toml`. Do not broaden acceptable game versions to force a 26.2 JAR onto 26.3.
 
-The current development candidate uses Fabric Loader `0.20.1` and 34 exact Fabric 26.3 project versions. The sole explicit prerelease exception is Geyser `2.12.1-b1281`, project `wKkoqHrH`, version `MJYV1WUM` (beta). The other 33 versions are release-designated. This is not a global prerelease policy: `--release-only` must still reject beta/alpha records, and other prerelease-only candidates remain inactive. Primary metadata and verified artifact hashes do not establish dependency-range, server-boot, gameplay, or cross-play success.
+The current development candidate uses Fabric Loader `0.20.1` and 35 exact Fabric 26.3 project versions. The sole explicit prerelease exception is Geyser `2.12.1-b1281`, project `wKkoqHrH`, version `MJYV1WUM` (beta). The other 34 versions are release-designated. This is not a global prerelease policy: `--release-only` must still reject beta/alpha records, and other prerelease-only candidates remain inactive. Primary metadata and verified artifact hashes do not establish dependency-range, server-boot, gameplay, or cross-play success.
 
 Staged pins retain historical bytes, including 26.2 builds; they are excluded from active exports and are not certified for 26.3. Promotion requires selecting and verifying exact target-compatible versions as well as passing the existing activation gates. Future projects remain identity/gate entries only.
 
@@ -51,7 +50,9 @@ Staged pins retain historical bytes, including 26.2 builds; they are excluded fr
 
 ## Current 26.3 deployment and outstanding evidence
 
-Pack `26.3.0.1.6` adds exact server-only SlashLoot 0.6.0 using upstream defaults, without a pack config override: once-per-player pending-table loot, pots and orphan-record cleanup enabled, unknown containers disabled. Existing mod/runtime pins, worldgen, permissions, storage controls and 26.2 are unchanged. The [supported historical recovery utility and generated-world proof](verification.md#historical-loot-recovery) are delivered. Actual Broadwater coverage and cutover remain unperformed, and real Java/Bedrock certification is not delivered. The remaining [storage, real-client, restart and basic rollback checks](slashloot.md#evidence-and-remaining-gates) still apply; the limited generated-world proof does not certify them. The next pack-only patch is `26.3.0.1.7`.
+Pack `26.3.0.1.7` selects exact server-only Shared Villager Discounts, CurseForge project `1749406`, file `9218633`. Existing Modrinth identities, runtime pins and 26.2 are unchanged. See [behavior, limitations and reversible installation](shared-villager-discounts.md). This is a source candidate, not live deployment or client certification.
+
+Pack `26.3.0.1.6` adds exact server-only SlashLoot 0.6.0 using upstream defaults, without a pack config override: once-per-player pending-table loot, pots and orphan-record cleanup enabled, unknown containers disabled. Existing mod/runtime pins, worldgen, permissions, storage controls and 26.2 are unchanged. The [supported historical recovery utility and generated-world proof](verification.md#historical-loot-recovery) are delivered. Actual Broadwater coverage and cutover remain unperformed, and real Java/Bedrock certification is not delivered. The remaining [storage, real-client, restart and basic rollback checks](slashloot.md#evidence-and-remaining-gates) still apply; the limited generated-world proof does not certify them.
 
 Pack `26.3.0.1.5` adds stable server-only Mc2Discord 4.4.0 and an inert example for one-way advancement, death, join and leave posts, with private runtime configuration excluded from source and archives. Existing pins, worldgen, permission policy and 26.2 remain unchanged. See the [private activation guide](discord-journal.md); real pinned-artifact no-token hosted boots and later approved live event delivery are distinct gates.
 

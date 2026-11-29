@@ -139,3 +139,10 @@ Do not run final Chunky pre-generation until this section passes and the seed is
 - [ ] The selected host's independent daily backup layer is enabled; schedule, responsible operator, retention, quota accounting, world/config/key scope and off-host access are confirmed, and restoration is tested. Advertised provider backups do not substitute for either JEB restore drill. Resolve the [outstanding provider questions](providers/dathost.md) against the actual DatHost account.
 
 Ledger is not a launch test because it is not active. If it is later promoted, add tests for database loss/latency, bounded queue shutdown, purge, inspect, rollback, permissions, and database-aware restoration before deployment.
+
+## Shared villager discounts
+
+The [dated native assessment](verification.md#shared-villager-discounts-263) records executed cure, offer, trading, negative-reputation, golem and lifecycle observations. It is not a real-client pass. Retain the [documented golem-retaliation limitation](shared-villager-discounts.md#behavior-and-limits) in any adoption decision.
+
+- [ ] A legitimate unmodified Java client opens and completes a shared-discount trade.
+- [ ] An actual Bedrock client connects through the approved Geyser/Floodgate path, reconnects with its mapped identity and completes the same shared-discount trade.

@@ -31,7 +31,7 @@ class PackSourceTests(unittest.TestCase):
     def test_repository_passes_source_validation(self) -> None:
         errors, summary = check_pack.validate()
         self.assertEqual([], errors)
-        self.assertEqual(28, summary.baseline_selected)
+        self.assertEqual(29, summary.baseline_selected)
         self.assertEqual(6, summary.baseline_dependencies)
         self.assertEqual(4, summary.staged_selected)
         self.assertEqual(1, summary.staged_dependencies)

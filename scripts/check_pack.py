@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 import discord_journal
 import distribution
+from pin_identity import pin_identity
 from permission_seed import is_pack_override
 from release_metadata import metadata as release_metadata
 
@@ -214,12 +215,13 @@ def validate_metadata(
     found: dict[str, pathlib.Path] = {}
     for path in metadata_files:
         data = load_toml(path)
-        project_id = data.get("update", {}).get("modrinth", {}).get("mod-id")
-        if not isinstance(project_id, str):
-            errors.append(f"{path.relative_to(ROOT)}: missing Modrinth project ID")
+        try:
+            project_id, _ = pin_identity(data)
+        except (ValueError, TypeError, AttributeError) as exc:
+            errors.append(f"{path.relative_to(ROOT)}: {exc}")
             continue
         if project_id in found:
-            errors.append(f"duplicate Modrinth project ID {project_id}")
+            errors.append(f"duplicate project ID {project_id}")
         found[project_id] = path
         if data.get("side") != "server":
             errors.append(f"{path.relative_to(ROOT)}: side must be 'server'")
@@ -233,8 +235,6 @@ def validate_metadata(
         expected_length = HEX_LENGTHS.get(str(algorithm))
         if expected_length is None or not isinstance(value, str) or not re.fullmatch(rf"[0-9a-f]{{{expected_length}}}", value):
             errors.append(f"{path.relative_to(ROOT)}: expected a lowercase SHA-512 hash")
-        if not data.get("update", {}).get("modrinth", {}).get("version"):
-            errors.append(f"{path.relative_to(ROOT)}: missing pinned Modrinth version ID")
     missing = expected_projects.keys() - found.keys()
     extra = found.keys() - expected_projects.keys()
     for project_id in sorted(missing):

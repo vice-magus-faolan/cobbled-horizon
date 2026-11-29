@@ -2,6 +2,14 @@ schema = 1
 minecraft = "26.3"
 loader = "fabric"
 
+[[selected]]
+project-id = "curseforge:1749406"
+slug = "shared-villager-discounts"
+name = "Shared Villager Discounts"
+category = "quality-of-life"
+role = "feature"
+
+
 # Active baseline intent lives here. Packwiz's mods/*.pw.toml files are
 # generated/resolved package records and do not encode why a project is present.
 # Staged and future projects live in candidates.toml instead.

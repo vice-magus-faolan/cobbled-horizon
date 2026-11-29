@@ -14,6 +14,8 @@ import re
 import tomllib
 import zipfile
 
+from pin_identity import pin_identity
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CHANNELS = {"github", "curseforge", "private"}
 STATES = {"allowed", "conditional", "unknown", "denied"}
@@ -89,8 +91,8 @@ def selected(root: pathlib.Path) -> list[tuple[dict, dict]]:
         relative = pathlib.PurePosixPath(entry["file"])
         require(relative.parent == pathlib.PurePosixPath("mods"), "unexpected active metadata path")
         mod = load(root / relative)
-        pin = mod["update"]["modrinth"]
-        key = (pin["mod-id"], pin["version"], mod["download"]["hash"])
+        project, version = pin_identity(mod)
+        key = (project, version, mod["download"]["hash"])
         require(key in by_identity, f"new or changed pin lacks exact permission record: {relative}")
         record = by_identity[key]
         require(line in record["lines"], f"permission line mismatch: {relative}")
