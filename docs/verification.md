@@ -2,7 +2,7 @@
 
 ## Current 26.3 evidence
 
-Reconciled November 29, 2026. Candidate `26.3.0.1.7` now selects Simple Shared Villager Discounts, exact Modrinth `PP9Ug9tp/k00rXh7t`; see its [native replacement assessment](#simple-shared-villager-discounts-263). Source validation and no-JAR export passed. This successor still requires its own hosted `validate` and `native-acceptance` jobs and human re-review before merge.
+Reconciled November 29, 2026. Candidate `26.3.0.1.7` now selects Simple Shared Villager Discounts, exact Modrinth `PP9Ug9tp/k00rXh7t`; see its [native replacement assessment](#simple-shared-villager-discounts-263). Source validation and no-JAR export passed. Hosted `validate` and `native-acceptance` jobs passed in [PR 57 workflow run 46318545663](https://github.com/vice-magus-faolan/cobbled-horizon/actions/runs/46318545663) on source `5f5971a3cf7c80ff9a81647aed1527c7391ac979`. That run covers the tested Simple revision, not later documentation commits; each PR revision still requires its applicable checks and human re-review before merge.
 
 The successful [PR57 workflow run 46309316004](https://github.com/vice-magus-faolan/cobbled-horizon/actions/runs/46309316004) checked predecessor `c0dec5ccde493ae82dfa865a36b3e9152926231a`, which selected a different CurseForge mod. That result and its gameplay observations are historical, not Simple passes. The earlier published-release evidence below retains its November 19 reconciliation scope:
 

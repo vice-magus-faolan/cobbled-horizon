@@ -14,7 +14,7 @@ The existing Fabric API `0.165.0+26.3`, Fabric Loader `0.20.1` and Java 25 satis
 
 **Curing is shared; ordinary trading is not.** When any player has permanent cure gossip at a villager, a reputation query for another player can copy the vanilla major-positive value 20 (weighted reputation 100) to that player. An old cure works with the original curer offline. Temporary cure gossip and ordinary-trading reputation are not pooled. Different curers do not multiply the copied newcomer benefit; repeated cures do not restore old unlimited stacking.
 
-Negative reputation remains individual, but the copied positive credit can offset it. The injection is at the general reputation query, not only the trading screen: reputation-based iron-golem retaliation can also be weakened. Do not treat shared curing as anti-grief protection. See the [dated native results and limits](verification.md#simple-shared-villager-discounts-263).
+Negative reputation remains individual, but the copied positive credit can offset it. The injection is at the general reputation query, not only the trading screen: reputation-based iron-golem retaliation can also be weakened. Inspection of the pinned vanilla target goal and reputation call sites shows that a golem checking nearby players against a cured villager can trigger credit copying before a player trades. This is source-derived reasoning, not a separate gameplay observation. Do not treat shared curing as anti-grief protection. See the [dated native results and limits](verification.md#simple-shared-villager-discounts-263).
 
 ## Installation and removal
 
@@ -28,6 +28,6 @@ The [release uploader is MordorsElite](https://api.modrinth.com/v2/user/WSNAxirY
 
 The exact JAR embeds the complete CC0-1.0 text, retained in recipient notices. CC0 imposes no corresponding-source delivery duty; its disclaimers and exclusions still apply. No CurseForge platform-listing clearance or clearance of other pack components is inferred. Public exports remain no-JAR original-host references with approved configs and finite notices.
 
-A November 29 alternative assessment reported a bounded screen of the two class files: no direct network, process-execution, reflection/class-loading or filesystem-sensitive symbols from its inspected list were found. That is attributed static evidence, not a security certificate, transitive-behavior audit or source-binary equivalence proof.
+On November 29, Faolan used Python’s `zipfile` and direct byte-string matching for a bounded screen of the two published class files: no direct network, process-execution, reflection/class-loading or filesystem-sensitive symbols from its inspected list were found. This bounded screen is not decompilation, a security certificate, a transitive-behavior audit or source-binary equivalence proof.
 
 Legitimate unmodified Java and actual Geyser/Floodgate connections and completed trades remain **UNTESTED**. Native ServerPlayer/UUID fixtures are not real clients or production economy/performance certification. Live activation remains a separate operator decision.
