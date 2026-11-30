@@ -73,6 +73,13 @@ all-dimension saves with zero exits. Bounded logs and `summary.json` are Actions
 - [ ] Bamboo receives no extra rain growth, and the tuned crop, sapling, sugar cane, berry, melon, and pumpkin rates feel useful without trivializing farming.
 - [ ] Java and Bedrock players interact normally with every affected crop, and a large loaded farm shows acceptable storm-time tick cost in spark.
 
+## OurDiscount shared curing
+
+Use the [dated OurDiscount assessment](verification.md#ourdiscount-263), not either retired candidate's results. Retain the [participant-state, saved-credit and golem limitations](shared-villager-discounts.md#behavior-and-limits) in the operator decision. The pack leaves generated automatic registration intact and does not ship a participant database; no 26.2 work is planned.
+
+- [ ] A legitimate unmodified Java client joins under normal authentication, receives automatic participation and completes a shared cure-discount trade without a client mod. Verify `/ourdiscount yes`, `no` and `hide` on the real player route, including reconnect behavior and retained prior credit.
+- [ ] An actual Bedrock client connects through the approved Geyser/Floodgate route, reconnects with its mapped identity and completes the same cure-discount trade. Native UUID registration is not this client test.
+
 ## Personal loot
 
 These checks are outstanding, not implied by a clean hosted boot. Use the exact pinned [SlashLoot policy](slashloot.md) on a separately authorized disposable world. Do not use a live world or its backups for this feature trial. The [source-traced mixed-double limitation](slashloot.md#mixed-double-chests-unresolved-preservation-gate) is unresolved: the preservation rows below are required observations, not evidence of a pass or claims of current behavior. Live activation remains blocked until the preservation trial passes; record failure for an operator decision.
