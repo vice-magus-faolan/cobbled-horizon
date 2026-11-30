@@ -73,12 +73,12 @@ all-dimension saves with zero exits. Bounded logs and `summary.json` are Actions
 - [ ] Bamboo receives no extra rain growth, and the tuned crop, sapling, sugar cane, berry, melon, and pumpkin rates feel useful without trivializing farming.
 - [ ] Java and Bedrock players interact normally with every affected crop, and a large loaded farm shows acceptable storm-time tick cost in spark.
 
-## Simple shared villager discounts
+## OurDiscount shared curing
 
-The [dated 26.3 native assessment](verification.md#simple-shared-villager-discounts-263) covers cure sharing, non-shared ordinary trading, individual negatives, bounded cures, golem contrast, chunk reload, restart and actual copied-credit persistence after removal. It is not a real-client pass. Retain the [saved-credit and golem limitations](shared-villager-discounts.md#behavior-and-limits) in the operator decision; no 26.2 work is planned.
+Use the [dated OurDiscount assessment](verification.md#ourdiscount-263), not either retired candidate's results. Retain the [participant-state, saved-credit and golem limitations](shared-villager-discounts.md#behavior-and-limits) in the operator decision. The pack leaves generated automatic registration intact and does not ship a participant database; no 26.2 work is planned.
 
-- [ ] A legitimate unmodified Java client opens and completes a cure-discount trade without a client mod; ordinary-trading-only reputation remains individual.
-- [ ] An actual Bedrock client connects through the approved Geyser/Floodgate route, reconnects with its mapped identity and completes the same cure-discount trade.
+- [ ] A legitimate unmodified Java client joins under normal authentication, receives automatic participation and completes a shared cure-discount trade without a client mod. Verify `/ourdiscount yes`, `no` and `hide` on the real player route, including reconnect behavior and retained prior credit.
+- [ ] An actual Bedrock client connects through the approved Geyser/Floodgate route, reconnects with its mapped identity and completes the same cure-discount trade. Native UUID registration is not this client test.
 
 ## Personal loot
 

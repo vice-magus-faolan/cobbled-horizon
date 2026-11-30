@@ -172,6 +172,11 @@ hash = "ceaabcc1b7bcfacf4bfe22b0d29a76e8b29695e2ea8c493995c147fdf1db80b8"
 metafile = true
 
 [[files]]
+file = "mods/fabric-language-kotlin.pw.toml"
+hash = "bc7c33832bcbc2f12bbc8ff9eb2895b1bdcca54e4168e60bf578d1441c654421"
+metafile = true
+
+[[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "d062e6231f1561df8d03afe731788d85e1a35a542b23f43d87fd515cbb17963d"
 metafile = true
@@ -237,6 +242,11 @@ hash = "650d0fc2fe36196b9853b5892c5686e901955441de6d927cb50b2a608bfd9728"
 metafile = true
 
 [[files]]
+file = "mods/ourdiscount.pw.toml"
+hash = "56e0ba9499049a039046c0c8a9d25c2f58aec193dacdee9b6c6475f05719d8cd"
+metafile = true
+
+[[files]]
 file = "mods/polymer.pw.toml"
 hash = "0105a44d0d73a28a255c1c36e8347b3b57f853e611febbdd42d8992095e057d4"
 metafile = true
@@ -244,11 +254,6 @@ metafile = true
 [[files]]
 file = "mods/servercore.pw.toml"
 hash = "39edae3906c30e570070599dd3830ff06ac466bb428877c5cfe968e8ffa000b0"
-metafile = true
-
-[[files]]
-file = "mods/simple-shared-villager-discounts.pw.toml"
-hash = "3c85a73dba9b49b85df020b55aefa6455361dbd9ae69b1b5826c6465a43284a0"
 metafile = true
 
 [[files]]
