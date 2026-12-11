@@ -45,8 +45,9 @@ all-dimension saves with zero exits. Bounded logs and `summary.json` are Actions
 ## Clients and cross-play
 
 - [ ] Unmodded Java 26.3 client joins successfully.
-- [ ] Geyser `2.12.1-b1281` config migration, actual listeners and advertised addresses match the verified host allocations and [network arrangement](deployment.md#geyser-networking): UDP for NetherNet media plus TCP on the Bedrock port for built-in signaling, distinct from Java's TCP listener, or explicitly configured and verified external signaling with suitable UDP reachability. Authentication/privacy policy is unchanged; no host support or external-service approval is assumed.
-- [ ] A real Bedrock client joins and reconnects through that verified arrangement; successful UDP binding alone is not a pass.
+- [ ] Geyser-Fabric `2.12.2-b1333` config migration, actual listeners and advertised addresses match the verified host allocations and [network arrangement](deployment.md#geyser-networking). Retain the existing authentication/privacy policy.
+- [ ] A real Bedrock 26.70 client joins directly and reconnects through that arrangement. Protocol registration or successful UDP binding alone is not a pass.
+- [ ] A console running Bedrock 26.70 joins and reconnects through the installed console helper. Record this separately: a direct join does not verify the helper path.
 - [ ] Floodgate player reconnects with the same identity and inventory.
 - [ ] `online-mode=true` and `enforce-secure-profile=false` are applied on the host; both Java and Bedrock players can send and receive chat.
 - [ ] Java and Bedrock chat, inventory, doors, boats, and combat behave acceptably.

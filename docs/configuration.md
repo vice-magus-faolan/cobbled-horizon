@@ -17,7 +17,7 @@ Outstanding Geyser/Floodgate checks for this pack, and safeguards for subsequent
 
 The included Floodgate configuration permits optional account linking but does not require it.
 
-The exact 26.3 Geyser pin `2.12.1-b1281` remains beta in this pack. Schema migration, actual listeners and advertised addresses, signaling, login, chat and identity with real Java/Bedrock clients remain outstanding checks; earlier cross-play evidence does not establish them for this version. Retain the existing authentication/privacy policy. Follow the linked network procedure without silently enabling an external service or assuming host support.
+Geyser-Fabric `2.12.2-b1333` is an exact beta pin for Bedrock 26.70. Floodgate `2.2.7-b69` and the checked-in authentication/privacy settings are unchanged. The current upstream defaults remain NetherNet with built-in signaling. Schema migration, actual listeners and advertised addresses, signaling, login, chat and identity with real Java/Bedrock clients remain unverified for this pin. Follow the linked network procedure without silently enabling an external service or assuming host support.
 
 ## Server access and world interaction
 

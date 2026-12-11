@@ -312,8 +312,8 @@ class DistributionTests(unittest.TestCase):
         inventory = distribution.records(ROOT)
         identities = {(item["project"], item["version"], item["sha512"]) for item in inventory}
         self.assertEqual(len(inventory), len(identities))
-        self.assertEqual(65, len(inventory))
-        for line, count in (("26.2", 32), ("26.3", 36)):
+        self.assertEqual(66, len(inventory))
+        for line, count in (("26.2", 32), ("26.3", 37)):
             self.assertEqual(count, sum(line in item["lines"] for item in inventory))
         loot = next(item for item in inventory if item["project"] == "mRZVkEL7")
         self.assertEqual(["26.3"], loot["lines"])

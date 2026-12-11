@@ -2,7 +2,17 @@
 
 ## Current 26.3 evidence
 
-Reconciled November 30, 2026. Candidate `26.3.0.1.7` selects OurDiscount `NkCzh5Pg/gMWXzRMr` and its explicit Fabric Language Kotlin dependency `Ha28R6CL/SKW1BTL3`; see the [current assessment](#ourdiscount-263). Source validation, the 36-reference no-JAR export and 124 unit tests passed on the revised product inputs. Hosted `validate` and `native-acceptance` jobs passed in [PR 57 workflow run 46343481792](https://github.com/vice-magus-faolan/cobbled-horizon/actions/runs/46343481792), attempt 1 (`pull_request`), on OurDiscount revision `2e2c87a2f8b91ec489fe6b7fc8fdc0570fb1793e`. [Run 46318545663](https://github.com/vice-magus-faolan/cobbled-horizon/actions/runs/46318545663) passed on `5f5971a3cf7c80ff9a81647aed1527c7391ac979`, the historical Simple revision, not OurDiscount. Later PR revisions still require their own applicable hosted checks and human review before merge.
+### Bedrock 26.70 hotfix
+
+December 11, 2026: pack candidate `26.3.0.1.8` pins [Geyser-Fabric `2.12.2-b1333`](https://modrinth.com/mod/geyser/version/fooIfQ60) (`wKkoqHrH/fooIfQ60`). The downloaded JAR matched the pinned SHA-512 and [upstream build 1333](https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333) SHA-256. Its embedded build revision matches the [protocol registration](https://github.com/GeyserMC/Geyser/blob/52e8a8ae5e476e8bd41b16c7b961c8e005c774ea/core/src/main/java/org/geysermc/geyser/network/bedrock/GameProtocol.java#L84-L90) for Bedrock 26.70 (2259), absent from build 1281. The JAR declares Minecraft `~26.3`, Fabric Loader `>=0.19.5` and Fabric API; the pack retains its existing Java, Fabric Loader, Fabric API and Floodgate pins.
+
+This is artifact and upstream source evidence, not a server boot, successful live join or deployment. Require this revision's own hosted `validate` and `native-acceptance` results. At an authorized deployment, check [direct Bedrock and console-helper joins separately](acceptance-tests.md#clients-and-cross-play) and verify the existing Floodgate identity and network policy.
+
+The older b1281 binary clearance stays bound to that exact artifact. The b1333 record is unresolved for binary redistribution; the public export remains original-host references, approved configs and notices, with no JARs.
+
+### Prior OurDiscount and published-release evidence
+
+Reconciled November 30, 2026. Candidate `26.3.0.1.7` selected OurDiscount `NkCzh5Pg/gMWXzRMr` and its explicit Fabric Language Kotlin dependency `Ha28R6CL/SKW1BTL3`; see the [dated assessment](#ourdiscount-263). Source validation, the 36-reference no-JAR export and 124 unit tests passed on the revised product inputs. Hosted `validate` and `native-acceptance` jobs passed in [PR 57 workflow run 46343481792](https://github.com/vice-magus-faolan/cobbled-horizon/actions/runs/46343481792), attempt 1 (`pull_request`), on OurDiscount revision `2e2c87a2f8b91ec489fe6b7fc8fdc0570fb1793e`. [Run 46318545663](https://github.com/vice-magus-faolan/cobbled-horizon/actions/runs/46318545663) passed on `5f5971a3cf7c80ff9a81647aed1527c7391ac979`, the historical Simple revision, not OurDiscount. Later PR revisions still require their own applicable hosted checks and human review before merge.
 
 The successful [PR57 workflow run 46309316004](https://github.com/vice-magus-faolan/cobbled-horizon/actions/runs/46309316004) checked predecessor `c0dec5ccde493ae82dfa865a36b3e9152926231a`, which selected a different CurseForge mod. That result and its gameplay observations are historical, not OurDiscount passes. The earlier published-release evidence below retains its November 19 reconciliation scope:
 
@@ -115,6 +125,10 @@ This proves only the limited metadata command, negative controls, idempotent rer
 
 Source validation and public distribution are separate gates. `make validate test` checks the active exact-pin records, required text bytes/provenance and existing source/archive contracts without pretending unresolved rights are allowed. The hosted `Build and release pack` / `validate` job refresh-checks the index and runs this source/test feedback even while public clearance is unresolved. See [ownership and licensing](../README.md#ownership-and-licensing) for the authoritative channel/notice/source contract.
 
+For current releases, `make check-release` verifies the exact asset set, checksum and archive against the plan: only the no-JAR `.mrpack` and its `.mrpack.sha256`. Hosted `native-acceptance` consumes that immutable validated archive, not a re-export or cached JARs. See [release and verification policy](version-policy.md#release-versions).
+
+### Former binary export policy (historical only)
+
 Real export/runtime evidence comes from the exact revision's successful hosted `validate` and `native-acceptance` jobs: native downloads validate's immutable artifact ID, verifies the exact set and selected checksum, and materializes that very `.mrpack` before provisioning, first install and restart. Its `summary.json` records `archive_sha256`; download/hash failure never re-exports a substitute. No uncleared JAR artifact/cache transfer is used. A tag with unresolved bundled obligations selects exactly the validated no-JAR `.mrpack` and `.mrpack.sha256`; release notes name its unresolved bundled mods. With clearance for conveyed JARs, the set is exactly `.mrpack`, primary CurseForge ZIP and combined `.sha256`. Both modes require native success. Neither private boot nor metadata export grants binary redistribution rights.
 
 `scripts/distribution.py release-plan` owns the selected asset manifest. The publisher reevaluates the exact source policy/tag and runs `make check-release` against the downloaded exact nonempty set and checksum membership; full mode must pass the existing `make check-upload` before any ZIP upload, while metadata mode must pass `make check-metadata`. Invalid policy/identity/text/archive/checksum inputs fail, never downgrade. Draft publication compares that same selected manifest with the provider's complete nonempty asset set and refuses already published reruns. Production selector/Make/publisher tests use bounded synthetic provider transport for both modes and no-upload failures; these tests are not live tag acceptance. Actual tagged publication remains a separately approved operation.
@@ -129,7 +143,7 @@ This release corrects JEB 1.2.0.10 and Tasks 3.1.0 operator guidance, refreshes 
 
 ## Complete server-folder preparation
 
-`make materialize` uses the validated native Modrinth plan for all 32 original downloads, then validates the complete folder against selected hashes, exact configs and deterministic notices. It refuses an existing destination and exposes no partial folder after a failed download. Use the exact revision's successful hosted mrpack/native job as runtime evidence, not synthetic fixtures alone. Public checksums cover the two archives only.
+`make materialize` uses the validated Modrinth plan for the exact active downloads, then validates the complete folder against selected hashes, exact configs and deterministic notices. It refuses an existing destination and exposes no partial folder after a failed download. Use the exact revision's successful hosted mrpack/native job as runtime evidence, not synthetic fixtures alone. The public checksum covers only the `.mrpack`, not the privately prepared server folder or ZIP.
 
 Folder preparation neither launches Minecraft nor verifies DatHost import, Java/Bedrock gameplay or restore behavior. The separate native hosted job provisions and boots that actual folder with the retained lifecycle assertions. Earlier records below retain their historical pack identities and results; they are not runtime acceptance for changed source.
 
