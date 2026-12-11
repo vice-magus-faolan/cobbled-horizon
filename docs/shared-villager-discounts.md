@@ -1,6 +1,6 @@
 # OurDiscount
 
-Pack `26.3.0.1.7` selects [OurDiscount](https://modrinth.com/mod/ourdiscount), exact Modrinth project `NkCzh5Pg`, version `gMWXzRMr` (release `26.3`), **server-only on Minecraft 26.3**. This replaces the unmerged Simple candidate, not an installed mod. No 26.2 backport is planned.
+[OurDiscount](https://modrinth.com/mod/ourdiscount), exact Modrinth project `NkCzh5Pg`, version `gMWXzRMr` (release `26.3`), remains **server-only on Minecraft 26.3**. Pack `26.3.0.1.7` introduced this pin in place of the unmerged Simple candidate, not an installed mod. No 26.2 backport is planned.
 
 The original `ourdiscount-26.3.jar` is 55,791 bytes. Its pinned SHA-512 is:
 

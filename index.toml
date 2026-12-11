@@ -193,7 +193,7 @@ metafile = true
 
 [[files]]
 file = "mods/geyser.pw.toml"
-hash = "813cd7a6e09e29a36e21ee5d563bff9f794047b66b26c1a48433e7e29b076321"
+hash = "cad342e055c0f918e2df30b99823fa5c37fd7d1c794a4d39b440ae5a791982ee"
 metafile = true
 
 [[files]]
