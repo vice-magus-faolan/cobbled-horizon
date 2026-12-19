@@ -19,11 +19,46 @@ See the [deployment report](verification.md#current-deployment) and the [verific
 
 ## Geyser networking
 
-Geyser-Fabric `2.12.2-b1333` adds the [Bedrock 26.70 protocol](verification.md#bedrock-2670-hotfix) for this pack. Floodgate remains at `2.2.7-b69`. During an authorized stopped-server update, replace the superseded Geyser JAR in the active `mods/` set rather than leaving both versions installed. Preserve the existing Floodgate key, configuration and rollback copies as described in [Upload](#upload).
+Geyser-Fabric `2.12.2-b1344` registers the [Bedrock 26.70 and 26.71 protocol (2259)](verification.md#bedrock-2670-hotfix) for this pack. Floodgate remains at `2.2.7-b69`. During an authorized stopped-server update, replace the superseded Geyser JAR in the active `mods/` set rather than leaving both versions installed. Preserve the existing Floodgate key, configuration, the `config/Geyser-Fabric/nethernet/` folder and rollback copies as described in [Upload](#upload). The upgrade alone is not expected to fix a console join failure; diagnose one with the [cross-play checks](acceptance-tests.md#clients-and-cross-play).
 
-The [exact build defaults to NetherNet and built-in signaling](https://github.com/GeyserMC/Geyser/blob/52e8a8ae5e476e8bd41b16c7b961c8e005c774ea/core/src/main/java/org/geysermc/geyser/configuration/GeyserConfig.java#L129-L158). For that arrangement, verify UDP for media and TCP on the Bedrock port for signaling, distinct from Java's TCP listener. Do not assume an allocation or enable external signaling as a fallback. An external service needs explicit approval, suitable UDP reachability and verification without changing the authentication/privacy policy.
+### Built-in signaling (shipped)
 
-Verify config migration, actual listeners, allocations and advertised addresses on the designated test host. For an authorized deployment, exercise direct Bedrock 26.70 joins/reconnects and the installed console helper separately. A successful bind or direct join does not establish console-helper compatibility. Follow the [cross-play checks](acceptance-tests.md#clients-and-cross-play).
+The checked-in `config/Geyser-Fabric/config.yml` sets `bedrock.signaling.mode: builtin` explicitly, the [exact build's default](https://github.com/GeyserMC/Geyser/blob/6445847491c69ee2f96830e69e4e9d6075f57363/core/src/main/java/org/geysermc/geyser/configuration/GeyserConfig.java). A common install, CI and the hosted native job therefore register nothing with an external service. Built-in signaling needs TCP on the Bedrock port for signaling and UDP for media (the same port unless `webrtc-port` is set), distinct from Java's TCP listener. Without a certificate it serves plain HTTP, so players see a one-time "trust on first use" prompt. Some consoles reaching the server through a helper may additionally need HTTPS with a publicly trusted certificate for a hostname; that is reported upstream, not verified here, and it is not required for every player.
+
+Two automatic behaviors matter:
+
+- **Java port collision and automatic fallback.** If the built-in signaling port equals the Java server port (for example with `clone-remote-port: true`), [Geyser falls back](https://github.com/GeyserMC/Geyser/blob/6445847491c69ee2f96830e69e4e9d6075f57363/core/src/main/java/org/geysermc/geyser/network/bedrock/nethernet/NetherNetServer.java) to external signaling through Warden even in `builtin` mode, logging `Built-in signaling cannot use port ... because the Java server already uses it`. Keep `clone-remote-port: false` and a Bedrock port separate from Java's. Without hybrid approval, treat that warning as an unapproved registration: stop the server and fix the port.
+- **STUN.** With `advertise-addresses` empty and `stun-discovery: true` (the default), built-in signaling asks public STUN servers (Cloudflare, then Google) for the public address; external signaling asks its own. Where the host provides a verified public hostname or address, listing it in the existing `advertise-addresses` key avoids relying on that discovery.
+
+After every start, check Geyser's readiness in the console before testing any client: `Built-in signaling started on http://<address>:<port>` (`https://` with a certificate) and Geyser's own `Done` line, with no NetherNet error.
+
+Verify config migration, actual listeners, allocations and advertised addresses on the designated test host. Check direct UDP to the media port and TCP to the built-in signaling port from outside the host network, separately from Java's TCP port. For an authorized deployment, exercise direct Bedrock joins/reconnects and the installed console helper separately. A successful bind or direct join does not establish console-helper compatibility.
+
+### Optional hybrid trial for existing hosts
+
+`hybrid` keeps built-in signaling for existing players and also registers the server with the external signaling service [Warden](https://geysermc.org/crp/blog/preparing-for-nethernet) (`https://agent.warden.cloud`, run by Ziax), which issues a second, HTTPS join address. It is a reversible trial for one existing host, not the pack default. Keep the common install on `builtin` so every installation and CI run does not register with a third party.
+
+Registration is an external effect that needs explicit operator approval before the first start. Warden then learns the server's advertised addresses, status and join outcomes, and verifies the NetherNet logins it relays, so it becomes a trusted third party for that route. Floodgate authentication and the pack's privacy settings are unchanged.
+
+With the server stopped and rollback copies of `config/Geyser-Fabric/config.yml` and `config/Geyser-Fabric/nethernet/`, edit the host's existing file. Change only the value of `mode` under the existing `bedrock.signaling` key; if the file has no `signaling` key yet, add it once under the existing `bedrock` key. Do not paste a second `bedrock:`, `signaling:` or `nxs:` block. Keep the host's `address`, `port`, `webrtc-port`, `transport`, `advertise-addresses`, `stun-discovery`, `builtin` and other private settings. The merged result, with unchanged keys omitted, is:
+
+```yaml
+bedrock:
+  # address, port, webrtc-port and transport keep their verified host values
+  clone-remote-port: false
+  signaling:
+    mode: hybrid
+    # advertise-addresses, stun-discovery and builtin keep their host values
+    nxs:
+      token: ""
+      endpoint: https://agent.warden.cloud
+```
+
+The `nxs` values shown are the build defaults; if Geyser already wrote them, leave them. An empty `token` registers without an account. Never commit a token, the `nethernet/operator-link.txt` claim link Geyser writes with owner-only permissions, or anything else under `nethernet/`. That folder also holds the server identity clients pin and the registration state: preserve it across restarts rather than deleting it, or the server registers again as a new one. Leave the `advanced.nxs` defaults (`assisted-joins: false`, `connection-checks: true`, `deregister-on-shutdown: false`).
+
+Start once and read the issued address from the console line `Registered with the external signaling service. Players can join at <host>:<port> (instance <id>).` Use that exact hostname and port for console testing; do not substitute a numeric IP or the Java address. Re-read it after each start, because the service controls it. Built-in signaling must still report `Built-in signaling started`. Players still need direct UDP to the media port: with assisted joins off, the HTTPS address does not replace that reachability.
+
+**Rollback:** stop the server, set `mode` back to `builtin` or restore the saved config, and start again. Expect `Built-in signaling started` and no `Registered with the external signaling service` line. Restoring files does not delete the earlier registration at the service; record the instance ID so the operator can retire it there if needed.
 
 Historical transport references: [build 1280](https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1280) and [build 1281](https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1281).
 

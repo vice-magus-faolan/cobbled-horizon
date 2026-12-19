@@ -8,7 +8,7 @@ The retained overrides originated in a historical Minecraft 26.2 server boot and
 
 Outstanding Geyser/Floodgate checks for this pack, and safeguards for subsequent host changes:
 
-1. Verify the exact-build [Geyser network arrangement](deployment.md#geyser-networking): suitable UDP reachability and either TCP on the Bedrock port for built-in signaling, distinct from Java's TCP listener, or an explicitly configured and verified external signaling service. Use verified host allocations, not an assumed `19132` UDP-only setup.
+1. Verify the exact-build [Geyser network arrangement](deployment.md#geyser-networking): suitable UDP reachability and TCP on the Bedrock port for built-in signaling, distinct from Java's TCP listener. External signaling is used only through the approved [hybrid trial](deployment.md#optional-hybrid-trial-for-existing-hosts) on an existing host. Use verified host allocations, not an assumed `19132` UDP-only setup.
 2. Leave `online-mode=true` in `server.properties`.
 3. Set `enforce-secure-profile=false` so Bedrock players can chat. See [Geyser's secure-chat documentation](https://geysermc.org/wiki/geyser/secure-chat/).
 4. Preserve an existing `config/floodgate/key.pem`; let Floodgate generate it only for a new instance.
@@ -17,7 +17,7 @@ Outstanding Geyser/Floodgate checks for this pack, and safeguards for subsequent
 
 The included Floodgate configuration permits optional account linking but does not require it.
 
-Geyser-Fabric `2.12.2-b1333` is an exact beta pin for Bedrock 26.70. Floodgate `2.2.7-b69` and the checked-in authentication/privacy settings are unchanged. The current upstream defaults remain NetherNet with built-in signaling. Schema migration, actual listeners and advertised addresses, signaling, login, chat and identity with real Java/Bedrock clients remain unverified for this pin. Follow the linked network procedure without silently enabling an external service or assuming host support.
+Geyser-Fabric `2.12.2-b1344` is an exact beta pin for Bedrock 26.70 and 26.71 (protocol 2259). Floodgate `2.2.7-b69` and the checked-in authentication/privacy settings are unchanged. NetherNet remains the upstream transport default. The checked-in config now states `bedrock.signaling.mode: builtin` explicitly, the upstream default, so a fresh install, CI or the hosted native job never registers with a third party. Changing only that value to `hybrid` on an existing host is the documented, reversible [opt-in trial](deployment.md#optional-hybrid-trial-for-existing-hosts); it needs operator approval and is not active anywhere. Schema migration, actual listeners and advertised addresses, signaling, login, chat and identity with real Java/Bedrock clients remain unverified for this pin. Follow the linked network procedure without silently enabling an external service or assuming host support.
 
 ## Server access and world interaction
 

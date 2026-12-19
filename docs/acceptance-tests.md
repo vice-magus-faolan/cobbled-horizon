@@ -45,10 +45,11 @@ all-dimension saves with zero exits. Bounded logs and `summary.json` are Actions
 ## Clients and cross-play
 
 - [ ] Unmodded Java 26.3 client joins successfully.
-- [ ] Geyser-Fabric `2.12.2-b1333` config migration, actual listeners and advertised addresses match the verified host allocations and [network arrangement](deployment.md#geyser-networking). Retain the existing authentication/privacy policy.
-- [ ] A real Bedrock 26.70 client joins directly and reconnects through that arrangement. Protocol registration or successful UDP binding alone is not a pass.
-- [ ] A console running Bedrock 26.70 joins and reconnects through the installed console helper. Record this separately: a direct join does not verify the helper path.
-- [ ] Floodgate player reconnects with the same identity and inventory.
+- [ ] Geyser-Fabric `2.12.2-b1344` config migration, actual listeners and advertised addresses match the verified host allocations and [network arrangement](deployment.md#geyser-networking). After every start, record Geyser readiness and the signaling lines before testing a client. Retain the existing authentication/privacy policy.
+- [ ] A real Bedrock 26.70 or 26.71 PC or phone client joins directly and reconnects through that arrangement. Protocol registration or successful UDP binding alone is not a pass.
+- [ ] A console running the same Bedrock version joins and reconnects through the installed console helper. Record this separately: a direct join does not verify the helper path.
+- [ ] For a Nintendo Switch "Door" failure, record the exact error and subcode (for example `InitialConnection-115`), transport (`NetherNet:2259`), client version and `WorldName`, and the failing stage: (1) Add Friend `BCMain` and join its game to reach the BedrockConnect menu, or (2) transfer from that menu to this server. For stage 2, enter a trusted hostname and its port (during an approved hybrid trial, the issued Warden address), not a numeric IP. Compare a direct PC or phone join on the same version at the same time. "Door" alone is not a diagnosis, and an upgrade alone is not assumed to fix it.
+- [ ] Floodgate player reconnects with the same identity and inventory on each route that passed above.
 - [ ] `online-mode=true` and `enforce-secure-profile=false` are applied on the host; both Java and Bedrock players can send and receive chat.
 - [ ] Java and Bedrock chat, inventory, doors, boats, and combat behave acceptably.
 
