@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/Geyser-Fabric/config.yml"
-hash = "97d01a131c52690b3052f6b542b2a57cdc48ecb02e1de0e7adf7e791c70d1ba2"
+hash = "40f744b28bdbe6c39e11f89dd154499ff00427d80a51149b1f65751cb611f349"
 
 [[files]]
 file = "config/chunky/config.json"
@@ -193,7 +193,7 @@ metafile = true
 
 [[files]]
 file = "mods/geyser.pw.toml"
-hash = "cad342e055c0f918e2df30b99823fa5c37fd7d1c794a4d39b440ae5a791982ee"
+hash = "915d6d4d76fe104a85c18443b0047dd1aad3c0fe7c8bcfcd5c1a89e77f2514dc"
 metafile = true
 
 [[files]]

@@ -25,6 +25,11 @@ bedrock:
   # This option makes the Bedrock port the same as the Java port every time you start the server.
   clone-remote-port: false
 
+  # To offer a second HTTPS address for consoles, change builtin to hybrid on the host.
+  # Hybrid registers with Warden and keeps local signaling. Players still need direct UDP.
+  signaling:
+    mode: builtin
+
 # Network settings for the Java server connection
 java:
   # What type of authentication Bedrock players will be checked against when logging into the Java server.
