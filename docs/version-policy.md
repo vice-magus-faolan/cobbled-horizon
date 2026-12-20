@@ -2,7 +2,7 @@
 
 ## Release versions
 
-`pack.toml` is the source of truth for release versions and artifact names. Its `version` is `<Minecraft version>.<pack major>.<pack minor>.<pack patch>`, currently `26.3.0.1.8`. Git tags add a leading `v`, giving `v26.3.0.1.8`. The Minecraft prefix must match `versions.minecraft` exactly. The exported mrpack retains the complete pack version; a private server ZIP carries it in its filename. This numeric candidate identity does not establish runtime readiness or authorize a release.
+`pack.toml` is the source of truth for release versions and artifact names. Its `version` is `<Minecraft version>.<pack major>.<pack minor>.<pack patch>`, currently `26.3.0.1.9`. Git tags add a leading `v`, giving `v26.3.0.1.9`. The Minecraft prefix must match `versions.minecraft` exactly. The exported mrpack retains the complete pack version; a private server ZIP carries it in its filename. This numeric candidate identity does not establish runtime readiness or authorize a release.
 
 For a pack-only patch, increment the final component and retain the Minecraft prefix. If Minecraft gains another version component, keep the complete prefix, for example `26.3.1.0.1.0` for Minecraft 26.3.1 and pack revision 0.1.0. Release tags currently accept numeric versions only, without prerelease suffixes.
 
@@ -32,7 +32,7 @@ Modrinth collection and permission keys remain authoritative. Existing supplemen
 
 The Minecraft and Fabric Loader versions are pinned in `pack.toml`. Do not broaden acceptable game versions to force a 26.2 JAR onto 26.3.
 
-The current development candidate uses Fabric Loader `0.20.1` and 36 exact Fabric 26.3 project versions. The sole explicit prerelease exception is Geyser-Fabric `2.12.2-b1333`, project `wKkoqHrH`, version `fooIfQ60` (beta), for Bedrock 26.70. The other 35 versions are release-designated. This is not a global prerelease policy: `--release-only` must still reject beta/alpha records, and other prerelease-only candidates remain inactive. Primary metadata and verified artifact hashes do not establish server boot, gameplay or cross-play success.
+The current development candidate uses Fabric Loader `0.20.1` and 36 exact Fabric 26.3 project versions. The sole explicit prerelease exception is Geyser-Fabric `2.12.2-b1344`, project `wKkoqHrH`, version `9tsiO6B9` (beta), for Bedrock 26.70 and 26.71. The other 35 versions are release-designated. This is not a global prerelease policy: `--release-only` must still reject beta/alpha records, and other prerelease-only candidates remain inactive. Primary metadata and verified artifact hashes do not establish server boot, gameplay or cross-play success.
 
 Staged pins retain historical bytes, including 26.2 builds; they are excluded from active exports and are not certified for 26.3. Promotion requires selecting and verifying exact target-compatible versions as well as passing the existing activation gates. Future projects remain identity/gate entries only.
 
@@ -49,6 +49,8 @@ Staged pins retain historical bytes, including 26.2 builds; they are excluded fr
 9. For a future installation or update, complete the applicable deployment preflight, verify the result, and retain the previous known-good pack and matching world snapshot for rollback. Outstanding checks on the existing deployment are not retroactive deployment conditions.
 
 ## Current 26.3 deployment and outstanding evidence
+
+Pack `26.3.0.1.9` changes the Geyser pin to `2.12.2-b1344` and states the upstream default `bedrock.signaling.mode: builtin` explicitly in the checked-in Geyser config. `hybrid` is a documented, reversible opt-in for one existing host, never the shipped value. Minecraft, Fabric Loader, Java requirements, Floodgate `2.2.7-b69`, all other mod pins and the rest of the configuration are unchanged. See the [exact-build evidence and limits](verification.md#bedrock-2670-hotfix). No 26.2 backport is planned.
 
 Pack `26.3.0.1.8` changes only the Geyser runtime pin. Minecraft, Fabric Loader, Java requirements, Floodgate `2.2.7-b69`, all other mod pins and the checked-in configuration remain unchanged. See the [exact-build evidence and remaining checks](verification.md#bedrock-2670-hotfix). Earlier runs do not certify this candidate and earlier binary clearance does not transfer. No 26.2 backport is planned.
 

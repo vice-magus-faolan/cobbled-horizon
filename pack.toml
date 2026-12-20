@@ -1,12 +1,12 @@
 name = "Cobbled Horizon"
 author = "jabez007 and contributors"
-version = "26.3.0.1.8"
+version = "26.3.0.1.9"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "75c6e2554ed6e9419119c898a30b301e254ac62fdb2a437078e39580749e32ff"
+hash = "d9e27db543849877b7358a283a226bffc06f0b5dd6609fc92f24491d594c5194"
 
 [versions]
 fabric = "0.20.1"
